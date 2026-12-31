@@ -6,6 +6,8 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 
 [Try the Excel example](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en) · [试算手续费、分笔和退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh)
 
+[Shopify CSV checker](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) · [Shopify 退款与结算案例](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github)
+
 ![Sample comparison showing four exceptions even though both totals match](sample/compare.png)
 
 ## The two 569.00 totals
@@ -26,6 +28,26 @@ The first three cancel each other out. The fourth shows why automatically droppi
 The [second worked example](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en) pairs four orders with six payout entries. Gross orders total 219.00 and the paid amount is 211.99. Subtracting 7.00 in order fees leaves a 0.01 gap. There is still a 14.00 order and a 14.00 payout with different IDs. You can switch the fee and tolerance settings for those sample records, then inspect the corresponding report without signing up.
 
 To try the same source data in Lite, save each sheet as a separate CSV and compare the gross amounts. Calculate net amounts in your spreadsheet first if you need to subtract fees. Avoid subtracting fees a second time from a net export.
+
+## Worked example for Shopify Payments
+
+Open the [free Shopify checker](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github). The built-in example uses these fictional [orders](sample/shopify-orders.csv) and [transactions](sample/shopify-transactions.csv). Use the dedicated web page for this example. The generic Lite CLI has no Shopify import rules.
+
+Both eligible totals are $265.99 before fees. These rows show why a difference of $0.00 still needs a review.
+
+| Order | What happened | Check |
+| --- | --- | --- |
+| #1041 | Two line items, one $84.00 total | Count the total once. |
+| #1042 | A $120.00 charge and a $20.00 refund | Keep both rows. Their sum equals the $100.00 remaining on the order. |
+| #1043 | The charge is $47.99 against $49.99 | Inspect the $2.00 shortfall. |
+| #1044 | $32.00 order with no matching charge | Check the payment method and payout date. |
+| #1045 | $34.00 charge without a matching order | Check whether the order export is complete. |
+
+A separate −$4.00 adjustment has no order ID. Keep it separate when tying out a deposit. These matched order totals cannot establish what arrived at the bank.
+
+To check a fee manually, try the [altered transactions](sample/shopify-transactions-fee-check.csv). For #1041, amount $84.00 less fee $2.40 gives $81.60. The exported net says $81.63. Find the $0.03 discrepancy in the [seven-sheet sample report](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-en-shopify.xlsx?via=github). The paid companion checks this arithmetic on your own data. It cannot verify the fee rate in your contract.
+
+For your own store, keep the original English headers in the [order CSV](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders) and the [transaction-level payout CSV](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details). Filter to one currency and the same orders, payment channel and refund window. Use the transaction export rather than a payout summary.
 
 ## Use the browser
 
@@ -68,9 +90,11 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 用桌面新版 Chrome 或 Edge 打开 `TallyDiff-Lite.html`，选择订单表和收款表，核对编号与金额列，点击开始核对。每份 CSV 或 TSV 支持 500 行、120 列、2 MB。两份样表都是 569 元，实际有 4 个编号需要复核。工具按编号汇总，保留分笔记录提示。金额按分计算，不换汇。表格只在本机处理。请勿在公开反馈中附上真实账单或客户资料。
 
+用 [Shopify 专用网页](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) 核对英文表头的订单与逐笔交易 CSV。示例两边均为 265.99 美元。#1043 少 2 美元，#1044 单边 32 美元，#1045 另一边多 34 美元。退款单和附加商品行须分别核实。[七页示例报告](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-zh-shopify.xlsx?via=github) 另植入了 #1041 的净额误差 0.03 美元。此处不核验银行实际到账。
+
 ## Other formats
 
-Lite is free for personal or business use. For native XLSX import, fee deductions, per-ID tolerance, larger files and a five-sheet Excel report, the same developer offers [TallyDiff Pro](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=readme&utm_campaign=tallydiff).
+Lite is free for personal or business use. [TallyDiff Pro](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=readme&utm_campaign=tallydiff) is a $9 one-time purchase from the same developer. It includes a general XLSX/CSV reader with a five-sheet Excel report and a separate Shopify CSV tool with a seven-sheet report. Both run offline for up to 25,000 rows per file.
 
 The author retains copyright in TallyDiff. You may run and study Lite and share its output. Third-party components retain their own licenses, included in THIRD-PARTY.txt.
 

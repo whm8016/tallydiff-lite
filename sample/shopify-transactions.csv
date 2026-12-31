@@ -1,0 +1,7 @@
+﻿"Type","Order","Payout Status","Amount","Fee","Net","Currency"
+"charge","#1041","paid","84.00","2.40","81.60","USD"
+"charge","#1042","paid","120.00","3.50","116.50","USD"
+"refund","#1042","paid","-20.00","0.00","-20.00","USD"
+"charge","#1043","paid","47.99","1.20","46.79","USD"
+"charge","#1045","paid","34.00","0.90","33.10","USD"
+"adjustment","","paid","-4.00","0.00","-4.00","USD"

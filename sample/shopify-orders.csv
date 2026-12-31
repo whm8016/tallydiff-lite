@@ -1,0 +1,6 @@
+﻿"Name","Financial Status","Currency","Total","Refunded Amount","Lineitem name"
+"#1041","paid","USD","84.00","0.00","Notebook"
+"#1041","","","","","Cover"
+"#1042","partially_refunded","USD","120.00","20.00","Lamp"
+"#1043","paid","USD","49.99","0.00","Pen set"
+"#1044","paid","USD","32.00","0.00","Calendar"
