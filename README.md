@@ -6,6 +6,7 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 
 | What do you have? | Free example | 中文入口 |
 | --- | --- | --- |
+| Shopify payouts and bank deposits | [Run the local Python check](#shopify-payout-reconciliation-skill) | [核对银行入账](#中文说明) |
 | Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
 | Shopify orders and individual transactions | [Check CSV files by order number](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) | [按订单号核对 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) |
@@ -77,6 +78,38 @@ In the [payout workbook](https://github.com/whm8016/tallydiff-lite/releases/down
 
 The two blank sheets each accept 40 manually paired records. Enter the payout reference, currency and amount beside the bank's corresponding fields. Keep one-to-many deposits for a separate review. The workbook works offline without an account, macros or a bank connection.
 
+## Shopify payout reconciliation skill
+
+**Both sides total $415.60. Only one deposit agrees.** The [agent skill](skills/shopify-payout-reconciliation/SKILL.md) also runs as a standalone Python 3.9+ command. The script uses the standard library and needs no bank login or store connection.
+
+[Download just the skill (ZIP)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Skill-1.0.zip). Extract it, open the `shopify-payout-reconciliation` folder and run `python -I scripts/check_deposits.py --demo`. For an agent that supports local skills, use the extracted folder as the skill. Review the code and your agent's data access first.
+
+If you downloaded this whole repository, run the following from its root. The demo reads no customer files.
+
+```sh
+python -I skills/shopify-payout-reconciliation/scripts/check_deposits.py --demo
+```
+
+| Bank reference | Eligible payout (USD) | Bank (USD) | What to check |
+| --- | ---: | ---: | --- |
+| BR-71 | 181.60 | 181.63 | +0.03 |
+| BR-73 | 100.00 | 99.97 | −0.03 |
+| BR-72 | 100.00 | — | Payout only |
+| BR-75 | — | 100.00 | Bank only |
+| 00076 | 34.00 | 34.00 | Agrees |
+
+Both differences cancel, and the two unmatched $100 entries have different references. The example also contains a scheduled $55 payout. That record stays out of the total and appears separately for review.
+
+**With your own files** use a Shopify Payments payouts summary with `Bank Reference`, `Total`, `Currency` and `Status`, plus a CSV of the relevant posted bank entries with `Bank Reference`, `Amount` and `Currency`. Each file can contain up to 500 records and 2 MB. Compare a single account, store and business entity. See the [column mapping options](skills/shopify-payout-reconciliation/SKILL.md#check-the-scope).
+
+```sh
+python -I skills/shopify-payout-reconciliation/scripts/check_deposits.py --payouts "payouts.csv" --bank "deposits.csv" --review-csv "review.csv"
+```
+
+The terminal shows counts and up to 12 review items by record number. The optional new CSV includes the signed differences and excludes the original references and balances. Keep it private. The script runs locally. When using a hosted agent, check what it can access or transmit before using real files.
+
+If you need a statement per payout, use the [free PDF tool](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github) with the separate **transactions** CSV. The [optional $9 bundle](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=skillguide&utm_campaign=deposits) adds batch PDFs and Excel reporting. The Python check is free.
+
 ## Use the browser
 
 Download this repository and open `TallyDiff-Lite.html` locally in current desktop Chrome or Edge. No additional software is required. Select two exports, confirm the suggested ID and amount columns and compare. Click any filter to narrow the view. CSV export always contains every group and the source record numbers.
@@ -102,6 +135,8 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 ## What the tests verify
 
+Run `python -I tests/test_deposits.py` for the standalone bank check. The tests use the public command line, shuffled columns and records, an independent decimal comparison, repeated IDs, held payouts and output privacy checks.
+
 - A reference implementation independently totals 180 pairs of generated exports. The comparison checks the number of distinct IDs, individual differences, totals and which pairs can be classified as matched.
 - The comparison engine uses integer cents and a map of ID groups. Every source row retains its original record number. An unreadable amount prevents a group from being marked as matched.
 - A separate precision test exercises the engine with 25,000 rows on each side, all IDs different. This is a synthetic boundary test. Lite file input stays limited to 500 rows per side.
@@ -116,6 +151,10 @@ Diagnostics, including which columns were used and how many amounts were exclude
 - This tool cannot verify bank settlement or detect a shared mistake in both files. Check the original records before taking action. Do not put sensitive data or actual order exports in public issues.
 
 ## 中文说明
+
+[单独下载免费技能包](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Skill-1.0.zip)，解压后进入 `shopify-payout-reconciliation` 文件夹，执行 `python -I scripts/check_deposits.py --demo`。只需要 Python 3.9 或更高版本，无需安装其他包。
+
+[Shopify 结算与银行入账核对技能](skills/shopify-payout-reconciliation/SKILL.md)可独立运行。上方 Python 示例中两边都合计 415.60 美元。BR-71 多 0.03，BR-73 少 0.03。另有两笔 100 美元的参考号不同，需分别核实。计划结算的 55 美元单列，不计入合计。脚本按银行参考号查找，保留前导零，默认只显示统计和最多 12 条待查记录的序号。使用真实文件时请在可信设备上运行。结算汇总表和银行流水各限 500 条、2 MB。
 
 查看[同日两笔结算的逐行核算](shopify-payout-statement.md#中文示例)和[预期 PDF](sample/payout-zh.pdf)。网页版支持免费逐笔保存结算单，需带 Payout ID 的交易 CSV。页面中的 100 美元示例故意放了两笔互相抵消的差错。
 
