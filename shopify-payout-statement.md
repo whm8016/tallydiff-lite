@@ -1,5 +1,7 @@
 # How to print separate Shopify payout statements for the same date
 
+[See a full batch with 100 payouts and 5,000 transactions](100-payouts.md) · [下载 100 份中文样单和原始 CSV](100-payouts.md#中文核对步骤)
+
 [Try it with the built-in example](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github) · [Example CSV](sample/payout-statement.csv) · [Expected PDF](sample/payout-en.pdf) · [中文示例](#中文示例)
 
 The bank shows two amounts for December 18, 181.60 and 100.00 USD. A spreadsheet grouped by date produces a single total of 281.60. Which transactions belong to each payout? The seven fictional records in this folder are enough to reproduce the problem.

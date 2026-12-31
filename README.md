@@ -66,6 +66,8 @@ For your own store, keep the original English headers in the [order CSV](https:/
 
 ## Print a Shopify payout statement
 
+[Inspect a 100-payout batch](100-payouts.md) · [中文核对步骤](100-payouts.md#中文核对步骤). All 100 totals match, yet 20 rows need review. Includes the original fictional CSV, 100 PDFs, an index and an optional Python check.
+
 [See the worked example](shopify-payout-statement.md) or open the [seven-row CSV](sample/payout-statement.csv) and [expected PDF](sample/payout-en.pdf). In the second payout, two 0.03 differences cancel out. The free web page can export one PDF at a time. This separate web tool needs an English-header transaction export with Payout ID.
 
 ## Check a bank deposit
