@@ -82,6 +82,8 @@ The two blank sheets each accept 40 manually paired records. Enter the payout re
 
 ## Shopify payout reconciliation skill
 
+**Testing an agent that reads the result?** Run `python -I tests/test_handoff.py`. The [three-case test](tests/test_handoff.py) keeps both inputs at $160.00. With offsetting differences, the command succeeds but flags 14 items. The JSON preview shows 12 of them. The CSV has all 16 comparisons, including two that agree. A pending bank record stops the comparison. The test exercises the CLI, without invoking a model.
+
 **Both sides total $415.60. Only one deposit agrees.** The [agent skill](skills/shopify-payout-reconciliation/SKILL.md) also runs as a standalone Python 3.9+ command. The script uses the standard library and needs no bank login or store connection.
 
 [Download just the skill (ZIP)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Skill-1.0.zip). Extract it, open the `shopify-payout-reconciliation` folder and run `python -I scripts/check_deposits.py --demo`. For an agent that supports local skills, use the extracted folder as the skill. Review the code and your agent's data access first.
