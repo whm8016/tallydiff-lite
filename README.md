@@ -9,7 +9,7 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 | Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
 | Shopify orders and individual transactions | [Check CSV files by order number](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) | [按订单号核对 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) |
-| Payout summaries and bank deposits | [Compare bank references in Excel](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github) | [按银行参考号核对入账](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-duizhang-moban?via=github) |
+| Payout summaries and bank deposits | [Match unsorted lists by bank reference](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github&mode=bank#bankTool) | [粘贴乱序结算和入账记录](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-duizhang-moban?via=github&mode=bank#bankTool) |
 
 [Download the free payout workbook · 免费结算对账表 (.xlsx)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)
 
@@ -64,6 +64,10 @@ For your own store, keep the original English headers in the [order CSV](https:/
 
 ## Check a bank deposit
 
+Try the [bank reference example](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github&mode=bank#bankTool). Both sample lists add up to $281.60. Only two references match. A $100 payout on BR-72 and a $100 credit on BR-74 still need separate checks. Edit BR-74 to BR-72 in the sample and compare again to see all three pairs match.
+
+For posted records, copy three tab-separated columns per side, in order. Use the [Shopify payout summary](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details) fields `Bank Reference`, `Total`, `Currency` and the corresponding reference, amount and currency from your statement. Omit names and account numbers. The web page checks 500 rows per side locally and exports CSV. It flags blank or repeated references and currency differences. Keep original records unchanged.
+
 In the [payout workbook](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx), a payout and a bank deposit both show 82.13. Their references are BR-413 and BR-414. Compare the references before accepting this pair. A blank deposit is also different from an explicit 0.00.
 
 The two blank sheets each accept 40 manually paired records. Enter the payout reference, currency and amount beside the bank's corresponding fields. Keep one-to-many deposits for a separate review. The workbook works offline without an account, macros or a bank connection.
@@ -116,7 +120,9 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 用 [Shopify 专用网页](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) 核对英文表头的订单与逐笔交易 CSV。示例两边均为 265.99 美元。#1043 少 2 美元，#1044 单边 32 美元，#1045 另一边多 34 美元。退款单和附加商品行须分别核实。[七页示例报告](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-zh-shopify.xlsx?via=github) 另植入了 #1041 的净额误差 0.03 美元。此处不核验银行实际到账。
 
-只有结算汇总和银行流水时，可直接下载[免费中英 Excel 表](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)。示例中有两笔 82.13，参考号相差一位，仍须复核。每张空表可手工填入 40 对记录。多笔合并入账要单独核实。
+手里有结算汇总和银行流水时，先试[按参考号匹配乱序入账](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-duizhang-moban?via=github&mode=bank#bankTool)。两张示例表合计都是 281.60 美元，但 BR-72 和 BR-74 只能在各自一边找到。把虚构入账表的 BR-74 改成 BR-72 再试，才会全部匹配。用自己的记录时，按参考号、金额、币种的顺序从两张表各复制三列，每边最多 500 行。保留原始流水，勿为配平修改记录。
+
+已经手工配对的记录可下载[免费中英 Excel 表](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)。示例中有两笔 82.13，参考号相差一位，仍须复核。每张空表可填入 40 对记录。多笔合并入账要单独核实。
 
 ## Other formats
 
