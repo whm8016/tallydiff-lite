@@ -1,5 +1,7 @@
 # How two wrong net amounts can leave a payout total unchanged
 
+[Open the 5,000-row example in your browser](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github&example=100). It starts on payout `000010` with two rows selected for review. Switch off **Review only** to see all 50 records, including the refund. **Save PDF** keeps all 50 rows. No store login or file selection is required.
+
 [Download the English example · ZIP, 753 KB](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-100-payouts-en.zip) · [中文样包 · ZIP，3.13 MB](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-100-payouts-zh.zip) · [中文核对步骤](#中文核对步骤)
 
 Suppose your accountant wants a statement for every Shopify Payments transfer, and several payouts share a date. This example puts **100 payout IDs on one date**. Their totals all reconcile with amount less fee. Twenty individual records still need review.
@@ -24,6 +26,8 @@ The two differences cancel. The 5,000 records include 100 refunds. Total amount 
 [Batch PDF export is part of TallyDiff Pro · US$9 once](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=guide&utm_campaign=proof100). In desktop Chrome or Edge, process one CSV of up to 100 payout IDs, 5,000 data rows and 8 MB. PDF output is limited to 48 MB combined. Check your own English-header Shopify Payments export for free before buying.
 
 ## 中文核对步骤
+
+[在网页里直接试算 5,000 行虚构数据](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github&example=100)。打开后定位到结算 `000010` 的两条差异。取消「只看待查」可看到含退款的全部 50 行。下载单笔 PDF 时，筛选状态不会删减明细。无需登录店铺或选择本机文件。
 
 [下载中文样包](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-100-payouts-zh.zip)后先看 `00-Start-Here.pdf`。压缩包里的原始交易和退款均为虚构。100 份 PDF 和索引由离线批量版直接生成。包内只含示例数据、说明和报表。
 
