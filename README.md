@@ -6,6 +6,7 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 
 | What do you have? | Free example | 中文入口 |
 | --- | --- | --- |
+| Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
 | Shopify orders and individual transactions | [Check CSV files by order number](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) | [按订单号核对 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) |
 | Payout summaries and bank deposits | [Compare bank references in Excel](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github) | [按银行参考号核对入账](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-duizhang-moban?via=github) |
@@ -13,6 +14,14 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 [Download the free payout workbook · 免费结算对账表 (.xlsx)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)
 
 ![Sample comparison showing four exceptions even though both totals match](sample/compare.png)
+
+## Paste two columns from Excel
+
+Open [the paste tool](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel), click **Fill an example**, then **Compare pasted rows**. To check your own sheets, copy just the ID and amount columns from each, in that order. Use the same currency and period. Keep IDs such as `001` as text. The web version checks up to 500 data rows and 2 MB per side in your browser. The downloadable Lite app uses files.
+
+The [orders](sample/paste-orders.tsv) and [payments](sample/paste-payouts.tsv) both sum to 206.50. Payment `001` is 5.00 short. Order `003` has no payment for 32.00. Payment `004` adds 37.00 with no order. The two payments for `002` add to 126.50 and need to be checked before deduplication.
+
+**Try a correction.** Change `004` to `003` on the payout side. The totals stay equal. Two single-sided exceptions turn into a 5.00 overpayment on `003`. There are now three IDs to review. A matching total cannot tell you which ID is right.
 
 ## The two 569.00 totals
 
@@ -49,7 +58,7 @@ Both eligible totals are $265.99 before fees. These rows show why a difference o
 
 A separate −$4.00 adjustment has no order ID. Keep it separate when tying out a deposit. These matched order totals cannot establish what arrived at the bank.
 
-To check a fee manually, try the [altered transactions](sample/shopify-transactions-fee-check.csv). For #1041, amount $84.00 less fee $2.40 gives $81.60. The exported net says $81.63. Find the $0.03 discrepancy in the [seven-sheet sample report](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-en-shopify.xlsx?via=github). The paid companion checks this arithmetic on your own data. It cannot verify the fee rate in your contract.
+Try the [single-transaction net check](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github#fee-check) with these [altered transactions](sample/shopify-transactions-fee-check.csv). For #1041, $84.00 less $2.40 in fees gives $81.60. The exported net says $81.63. Find the $0.03 discrepancy in cell H2 on the sixth sheet of the [sample report](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-en-shopify.xlsx?via=github). The paid companion checks this arithmetic on your own files. It cannot verify the fee rate in your contract.
 
 For your own store, keep the original English headers in the [order CSV](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders) and the [transaction-level payout CSV](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details). Filter to one currency and the same orders, payment channel and refund window. Use the transaction export rather than a payout summary.
 
@@ -70,6 +79,7 @@ Node.js 22 or newer. Install the pinned dependency once, then work offline. The 
 ```sh
 npm ci --ignore-scripts
 node compare.mjs sample/orders.csv sample/payouts.csv --review > review.csv
+node compare.mjs sample/paste-orders.tsv sample/paste-payouts.tsv --review
 npm test
 ```
 
@@ -98,7 +108,11 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 ## 中文说明
 
+[从 Excel 直接粘贴](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel)，点“填入样例”，再点“核对粘贴的明细”。两张表都是 206.50 元，仍有 4 个编号要查。试着把右边的 `004` 改成 `003` 再核对，总额不变，待查变成 3 个，`003` 多收的 5 元和 `001` 少收的 5 元正好抵消。真实账单请回到原始流水查证单号。粘贴功能只在网页上提供。
+
 用桌面新版 Chrome 或 Edge 打开 `TallyDiff-Lite.html`，选择订单表和收款表，核对编号与金额列，点击开始核对。每份 CSV 或 TSV 支持 500 行、120 列、2 MB。两份样表都是 569 元，实际有 4 个编号需要复核。工具按编号汇总，保留分笔记录提示。金额按分计算，不换汇。表格只在本机处理。请勿在公开反馈中附上真实账单或客户资料。
+
+如果核对的是扣费后的净额，先[试算单笔 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github#fee-check)。84.00 减 2.40 应是 81.60，示例记录却是 81.63。第六张工作表 H2 标出两者相差 0.03。
 
 用 [Shopify 专用网页](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) 核对英文表头的订单与逐笔交易 CSV。示例两边均为 265.99 美元。#1043 少 2 美元，#1044 单边 32 美元，#1045 另一边多 34 美元。退款单和附加商品行须分别核实。[七页示例报告](https://tallydiff-lite.stirringquince16.chatgpt.site/TallyDiff-zh-shopify.xlsx?via=github) 另植入了 #1041 的净额误差 0.03 美元。此处不核验银行实际到账。
 
