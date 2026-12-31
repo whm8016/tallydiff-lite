@@ -4,6 +4,10 @@
 
 The bank shows two amounts for December 18, 181.60 and 100.00 USD. A spreadsheet grouped by date produces a single total of 281.60. Which transactions belong to each payout? The seven fictional records in this folder are enough to reproduce the problem.
 
+![Two same-day payouts. In payout 38072, orders 1043 and 1044 have equal and opposite differences of three cents.](sample/payout-batch-preview.png)
+
+For a monthly balance report, Shopify Payments has a built-in [activity report with PDF export](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report). Pick a period and a payout currency. Use the [month-end checklist](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-monthly-statement?via=github) to prepare a handoff. The steps below cover individual transfers.
+
 ## Reproduce the two payouts
 
 1. In the example CSV, keep the Payout ID column as text. Only the six records with a paid status enter this example. The pending record for order #1045 has no payout ID yet.
@@ -52,6 +56,8 @@ Use English headers including Payout ID. Confirm the excluded count. The web ver
 ## 中文示例
 
 [在线复现](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github) · [查看中文样张](sample/payout-zh.pdf) · [Shopify 官方导出说明](https://help.shopify.com/zh-CN/manual/payments/shopify-payments/payouts/view-details)
+
+只需要月度资金变动报告时，可从 Shopify 后台的「财务 → 文档」打开 [Shopify Payments 活动报告](https://help.shopify.com/zh-CN/manual/payments/shopify-payments/payouts/payouts-activity-report)，按月份和结算币种直接导出 PDF。可配合[月末交接清单](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-yuedu-duizhang?via=github)使用。以下示例说明如何按结算编号核对单笔明细。
 
 1. 同一天可能有多笔结算。打开上面的虚构样表，按 Payout ID 分组，分别得到 181.60 和 100.00 美元。日期分组会将两笔合为 281.60 美元。
 2. 38071 中要保留退款 −20.00 和没有订单号的调整 +3.60。文件最后一行仍待结算，不计入这两笔。
