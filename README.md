@@ -9,6 +9,7 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 | Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
 | Shopify orders and individual transactions | [Check CSV files by order number](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) | [按订单号核对 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) |
+| Shopify Payments transactions for a bank deposit | [Print a PDF for one payout ID](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github) | [生成单笔结算单 PDF](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github) |
 | Payout summaries and bank deposits | [Match unsorted lists by bank reference](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github&mode=bank#bankTool) | [粘贴乱序结算和入账记录](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-duizhang-moban?via=github&mode=bank#bankTool) |
 
 [Download the free payout workbook · 免费结算对账表 (.xlsx)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)
@@ -62,6 +63,10 @@ Try the [single-transaction net check](https://tallydiff-lite.stirringquince16.c
 
 For your own store, keep the original English headers in the [order CSV](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders) and the [transaction-level payout CSV](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details). Filter to one currency and the same orders, payment channel and refund window. Use the transaction export rather than a payout summary.
 
+## Print a Shopify payout statement
+
+[See the worked example](shopify-payout-statement.md) or open the [seven-row CSV](sample/payout-statement.csv) and [expected PDF](sample/payout-en.pdf). In the second payout, two 0.03 differences cancel out. The free web page can export one PDF at a time. This separate web tool needs an English-header transaction export with Payout ID.
+
 ## Check a bank deposit
 
 Try the [bank reference example](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation-excel-template?via=github&mode=bank#bankTool). Both sample lists add up to $281.60. Only two references match. A $100 payout on BR-72 and a $100 credit on BR-74 still need separate checks. Edit BR-74 to BR-72 in the sample and compare again to see all three pairs match.
@@ -112,6 +117,8 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 ## 中文说明
 
+查看[同日两笔结算的逐行核算](shopify-payout-statement.md#中文示例)和[预期 PDF](sample/payout-zh.pdf)。网页版支持免费逐笔保存结算单，需带 Payout ID 的交易 CSV。页面中的 100 美元示例故意放了两笔互相抵消的差错。
+
 [从 Excel 直接粘贴](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel)，点“填入样例”，再点“核对粘贴的明细”。两张表都是 206.50 元，仍有 4 个编号要查。试着把右边的 `004` 改成 `003` 再核对，总额不变，待查变成 3 个，`003` 多收的 5 元和 `001` 少收的 5 元正好抵消。真实账单请回到原始流水查证单号。粘贴功能只在网页上提供。
 
 用桌面新版 Chrome 或 Edge 打开 `TallyDiff-Lite.html`，选择订单表和收款表，核对编号与金额列，点击开始核对。每份 CSV 或 TSV 支持 500 行、120 列、2 MB。两份样表都是 569 元，实际有 4 个编号需要复核。工具按编号汇总，保留分笔记录提示。金额按分计算，不换汇。表格只在本机处理。请勿在公开反馈中附上真实账单或客户资料。
@@ -126,7 +133,7 @@ Diagnostics, including which columns were used and how many amounts were exclude
 
 ## Other formats
 
-Lite is free for personal or business use. [TallyDiff Pro](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=readme&utm_campaign=tallydiff) is a $9 one-time purchase from the same developer. It includes a general XLSX/CSV reader with a five-sheet Excel report and a separate Shopify CSV tool with a seven-sheet report. Both run offline for up to 25,000 rows per file.
+Lite is free for personal or business use. [TallyDiff Pro](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=readme&utm_campaign=tallydiff) is a $9 one-time purchase from the same developer. It includes a general XLSX/CSV reader with a five-sheet Excel report and a separate Shopify CSV tool with a seven-sheet report. Those two run offline for up to 25,000 rows per file. A third offline tool can save a ZIP of individual payout PDFs and a CSV index for up to 100 payouts and 5,000 rows per file.
 
 The author retains copyright in TallyDiff. You may run and study Lite and share its output. Third-party components retain their own licenses, included in THIRD-PARTY.txt.
 
