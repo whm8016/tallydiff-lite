@@ -14,7 +14,11 @@ function data(path,idName,amtName){
  const table=readCSV(decode(bytes,'auto'),500,path.toLowerCase().endsWith('.tsv')?'\t':'');
  const {headers}=table;
  function col(name,hints,skip=-1){
-   if(!name)return detect(headers,hints,skip);
+   if(!name){
+     const possible=headers.map((h,i)=>i!==skip&&detect([h],hints)===0?i:-1).filter(i=>i>=0);
+     if(possible.length>1)throw Error('Several columns match. Specify the exact header name or rename duplicate headers.');
+     return possible[0]??-1;
+   }
    if(headers.filter(h=>h===name).length!==1)throw Error('Use a unique, exact column name.');
    return headers.indexOf(name);
  }

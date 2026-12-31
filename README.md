@@ -4,6 +4,8 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 
 [Try it in your browser](https://tallydiff-lite.stirringquince16.chatgpt.site/?via=github) · [Download the free ZIP](https://github.com/whm8016/tallydiff-lite/releases/latest/download/TallyDiff-Lite-1.0.zip) · [中文说明](#中文说明)
 
+[Try the Excel example](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en) · [试算手续费、分笔和退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh)
+
 ![Sample comparison showing four exceptions even though both totals match](sample/compare.png)
 
 ## The two 569.00 totals
@@ -19,6 +21,12 @@ Try the included [orders](sample/orders.csv) and [payouts](sample/payouts.csv). 
 
 The first three cancel each other out. The fourth shows why automatically dropping duplicates can change the answer. These are synthetic records.
 
+## When gross and net disagree
+
+The [second worked example](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en) pairs four orders with six payout entries. Gross orders total 219.00 and the paid amount is 211.99. Subtracting 7.00 in order fees leaves a 0.01 gap. There is still a 14.00 order and a 14.00 payout with different IDs. You can switch the fee and tolerance settings for those sample records, then inspect the corresponding report without signing up.
+
+To try the same source data in Lite, save each sheet as a separate CSV and compare the gross amounts. Calculate net amounts in your spreadsheet first if you need to subtract fees. Avoid subtracting fees a second time from a net export.
+
 ## Use the browser
 
 Download this repository and open `TallyDiff-Lite.html` locally in current desktop Chrome or Edge. No additional software is required. Select two exports, confirm the suggested ID and amount columns and compare. Click any filter to narrow the view. CSV export always contains every group and the source record numbers.
@@ -33,11 +41,20 @@ node compare.mjs sample/orders.csv sample/payouts.csv --review > review.csv
 npm test
 ```
 
-For custom headers, specify their exact names.
+If several headers could be the ID or amount, the CLI stops and asks for a choice. Use the exact header names below. Rename identical headers first.
 
 ```sh
 node compare.mjs orders.csv payouts.csv --left-id Reference --left-amount Gross --right-id Ref --right-amount Payment
 ```
+
+Diagnostics, including which columns were used and how many amounts were excluded, go to stderr. Check the exit code before consuming a redirected report. A nonzero exit means no valid report was generated.
+
+## What the tests verify
+
+- A reference implementation independently totals 180 pairs of generated exports. The comparison checks the number of distinct IDs, individual differences, totals and which pairs can be classified as matched.
+- The comparison engine uses integer cents and a map of ID groups. Every source row retains its original record number. An unreadable amount prevents a group from being marked as matched.
+- A separate precision test exercises the engine with 25,000 rows on each side, all IDs different. This is a synthetic boundary test. Lite file input stays limited to 500 rows per side.
+- The CLI tests run actual child processes to verify the example output, handling of ambiguous columns and rejected oversized input.
 
 ## Comparison rules
 
