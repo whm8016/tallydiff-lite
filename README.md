@@ -1,12 +1,13 @@
 # TallyDiff Lite
 
-Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV exports. Work locally in your browser or at a terminal. Includes an English and Chinese interface.
+Find missing payments, mismatched amounts and repeated IDs by order number. Compare two CSV or TSV exports locally in a browser or at a terminal. The hosted version also previews Excel workbooks on your device. The browser interface supports English and Chinese.
 
 [Try it in your browser](https://tallydiff-lite.stirringquince16.chatgpt.site/?via=github) · [Download the free ZIP](https://github.com/whm8016/tallydiff-lite/releases/latest/download/TallyDiff-Lite-1.0.zip) · [中文说明](#中文说明)
 
 | What do you have? | Free example | 中文入口 |
 | --- | --- | --- |
 | Shopify payouts and bank deposits | [Run the local Python check](#shopify-payout-reconciliation-skill) | [核对银行入账](#中文说明) |
+| One Excel file with two sheets | [Find eight short payments in 25,000 orders](#compare-two-worksheets) | [下载两万五千行样表并试算](#中文说明) |
 | Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
 | Shopify orders and individual transactions | [Check CSV files by order number](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-reconciliation?via=github) | [按订单号核对 Shopify 交易](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-duizhang?via=github) |
@@ -17,6 +18,16 @@ Find missing payments, mismatched amounts and repeated IDs across two CSV or TSV
 [Download the free payout workbook · 免费结算对账表 (.xlsx)](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Check.xlsx)
 
 ![Sample comparison showing four exceptions even though both totals match](sample/compare.png)
+
+## Compare two worksheets
+
+1. [Download the fictional order workbook](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-25000-orders.xlsx). It contains 25,000 orders and 25,000 payments in a different order.
+2. Open the [browser preview](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&via=github) on a desktop. Choose the workbook on the orders side and click **Use another sheet for payouts**.
+3. Confirm **Order ID** and **Amount**, then select **Preview results**. Orders total $1,200,000.00. Payments total $1,199,988.00. Eight IDs account for the $12.00 shortfall.
+
+To check it by hand, filter the payouts by ID. `OD-25000` is $5 short. Seven more are each $1 short. Try `OD-00041`, `OD-01238`, `OD-05771`, `OD-07724`, `OD-12345`, `OD-18499` and `OD-24371`.
+
+The web preview shows totals and up to five details for XLSX or larger CSV and TSV files, up to 25,000 data rows and 8 MB per side. For the full five-sheet Excel report, see [the one-time offline edition](#other-formats). The [free CSV export](#use-the-browser) handles two CSV or TSV inputs up to 500 rows and 2 MB each.
 
 ## Paste two columns from Excel
 
@@ -70,6 +81,10 @@ For your own store, keep the original English headers in the [order CSV](https:/
 [Try 100 fictional payouts](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github&example=100) · [网页试算 100 笔虚构结算](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github&example=100). All 100 totals match, yet 20 rows need review. Compare rows 11 and 111, then [check the original CSV, 100 PDFs and index](100-payouts.md) · [中文核对步骤](100-payouts.md#中文核对步骤).
 
 [See the worked example](shopify-payout-statement.md) or open the [seven-row CSV](sample/payout-statement.csv) and [expected PDF](sample/payout-en.pdf). In the second payout, two 0.03 differences cancel out. The free web page can export one PDF at a time. This separate web tool needs an English-header transaction export with Payout ID.
+
+Before buying, [test all 100 PDF layouts on your device](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github&example=100#layoutTest). The test renders all 5,000 example rows locally. A single payout of up to 500 transaction rows is free to save.
+
+[免费试排 100 份结算单](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github&example=100#layoutTest)。先在本机检查 5,000 行虚构交易能否完整排版。单笔不超过 500 行可免费保存，批量保存需买断版。
 
 ## Check a bank deposit
 
@@ -162,7 +177,7 @@ Run `python -I tests/test_deposits.py` for the standalone bank check. The tests 
 
 - A reference implementation independently totals 180 pairs of generated exports. The comparison checks the number of distinct IDs, individual differences, totals and which pairs can be classified as matched.
 - The comparison engine uses integer cents and a map of ID groups. Every source row retains its original record number. An unreadable amount prevents a group from being marked as matched.
-- A separate precision test exercises the engine with 25,000 rows on each side, all IDs different. This is a synthetic boundary test. Lite file input stays limited to 500 rows per side.
+- A separate precision test exercises the engine with 25,000 rows on each side, all IDs different. This is a synthetic boundary test. The offline Lite tool accepts 500 rows per side. The [hosted Excel preview](#compare-two-worksheets) can read 25,000 per side.
 - The CLI tests run actual child processes to verify the example output, handling of ambiguous columns and rejected oversized input.
 
 ## Comparison rules
@@ -174,6 +189,10 @@ Run `python -I tests/test_deposits.py` for the standalone bank check. The tests 
 - This tool cannot verify bank settlement or detect a shared mistake in both files. Check the original records before taking action. Do not put sensitive data or actual order exports in public issues.
 
 ## 中文说明
+
+[下载虚构订单样表](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-25000-orders.xlsx)，在电脑上打开[在线预览](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&via=github)。在订单一侧选择文件，点击「用另一张工作表作收款」。确认单号和金额对应 `Order ID` 和 `Amount`，点击「预览核对结果」。
+
+订单和收款各 25,000 行，顺序不同。应收 1,200,000.00 美元，实收 1,199,988.00 美元。`OD-25000` 少收 5 美元，另有 7 笔各少收 1 美元。网页免费预览合计和最多 5 条明细，每侧上限 25,000 行、8 MB。完整的五页 Excel 报告可在[买断版](#other-formats)导出。
 
 [单独下载免费技能包](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-Payout-Skill-1.0.zip)，解压后进入 `shopify-payout-reconciliation` 文件夹，执行 `python -I scripts/check_deposits.py --demo`。只需要 Python 3.9 或更高版本，无需安装其他包。
 
