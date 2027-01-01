@@ -113,6 +113,24 @@ python -I skills/shopify-payout-reconciliation/scripts/check_deposits.py --payou
 
 The terminal shows counts and up to 12 review items by record number. The optional new CSV includes the signed differences and excludes the original references and balances. Keep it private. The script runs locally. When using a hosted agent, check what it can access or transmit before using real files.
 
+### Agent review workflow
+
+```mermaid
+flowchart TD
+    A["Shopify payout summary"] --> C["Local Python validation"]
+    B["Posted bank deposits"] --> C
+    C -->|Invalid inputs| D["Stop and explain the input error"]
+    C -->|Valid inputs| E["Match bank references, check currencies and compare integer cents"]
+    E --> F["Agent reads review_items and previews up to 12 exceptions"]
+    E --> G["Optional local CSV with all comparisons"]
+    F --> H["Review flagged records against the source files"]
+    G --> H
+```
+
+**Try this with a local agent.** Ask it to run the [three test cases](tests/test_handoff.py), explain why a successful exit can still mean 14 items need review and identify which result includes all 16 comparisons. Use the synthetic fixtures only.
+
+**用智能体试跑。** 只用仓库中的虚构样例运行 `python -I tests/test_handoff.py`。对照两组同为 160 美元的输入，一组全部相符，另一组有 14 条待查。终端只预览其中 12 条，完整 CSV 包含 16 条比对结果。第三组模拟银行记录尚未入账，程序停止，不能把它解读为差异数为零。
+
 If you need a statement per payout, use the [free PDF tool](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github) with the separate **transactions** CSV. The [optional $9 bundle](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=skillguide&utm_campaign=deposits) adds batch PDFs and Excel reporting. The Python check is free.
 
 ## Use the browser
