@@ -7,6 +7,7 @@ Find missing payments, mismatched amounts and repeated IDs by order number. Comp
 | What do you have? | Free example | 中文入口 |
 | --- | --- | --- |
 | Shopify payouts and bank deposits | [Run the local Python check](#shopify-payout-reconciliation-skill) | [核对银行入账](#中文说明) |
+| Amazon Flat File V2 settlement | [Find the missing $39.99 fee](https://tallydiff-lite.stirringquince16.chatgpt.site/amazon-settlement-report-v2?via=github) | [核对亚马逊 V2 文件并导出订单净额](https://tallydiff-lite.stirringquince16.chatgpt.site/amazon-jiesuan-v2?via=github) |
 | One Excel file with two sheets | [Find eight short payments in 25,000 orders](#compare-two-worksheets) | [下载两万五千行样表并试算](#中文说明) |
 | Two open spreadsheets | [Paste ID and amount from each](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=en&mode=paste&via=github#pastePanel) | [从 Excel 各粘贴两列](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&mode=paste&via=github#pastePanel) |
 | Orders and payment records | [Split payments, fees and refunds](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-en?via=github) | [试算分笔、手续费与退款](https://tallydiff-lite.stirringquince16.chatgpt.site/excel-zh?via=github) |
@@ -97,6 +98,8 @@ In the [payout workbook](https://github.com/whm8016/tallydiff-lite/releases/down
 The two blank sheets each accept 40 manually paired records. Enter the payout reference, currency and amount beside the bank's corresponding fields. Keep one-to-many deposits for a separate review. The workbook works offline without an account, macros or a bank connection.
 
 ## Shopify payout reconciliation skill
+
+[See all five checks with source record numbers](skills/shopify-payout-reconciliation/README.md) · [查看五处待查记录](skills/shopify-payout-reconciliation/README.md#中文使用说明)
 
 **Testing an agent that reads the result?** Run `python -I tests/test_handoff.py`. The [three-case test](tests/test_handoff.py) keeps both inputs at $160.00. With offsetting differences, the command succeeds but flags 14 items. The JSON preview shows 12 of them. The CSV has all 16 comparisons, including two that agree. A pending bank record stops the comparison. The test exercises the CLI, without invoking a model.
 
@@ -189,6 +192,8 @@ Run `python -I tests/test_deposits.py` for the standalone bank check. The tests 
 - This tool cannot verify bank settlement or detect a shared mistake in both files. Check the original records before taking action. Do not put sensitive data or actual order exports in public issues.
 
 ## 中文说明
+
+[亚马逊 V2 结算示例](https://tallydiff-lite.stirringquince16.chatgpt.site/amazon-jiesuan-v2?via=github)有 3 笔订单，净额合计 180.00 美元。另有 3 条没有订单号的明细，合计 −47.99 美元。报告总额为 132.01 美元。点击“模拟漏记一条费用”检查差额。核对范围仅限单份报告内的带符号金额。银行到账需要另外核实。
 
 [下载虚构订单样表](https://github.com/whm8016/tallydiff-lite/releases/download/v1.0.0/TallyDiff-25000-orders.xlsx)，在电脑上打开[在线预览](https://tallydiff-lite.stirringquince16.chatgpt.site/?lang=zh&via=github)。在订单一侧选择文件，点击「用另一张工作表作收款」。确认单号和金额对应 `Order ID` 和 `Amount`，点击「预览核对结果」。
 
