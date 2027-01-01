@@ -22,6 +22,21 @@ For a monthly balance report, Shopify Payments has a built-in [activity report w
 | 38071 | 2–5 | 187.60 | 6.00 | 181.60 | Keep the −20.00 refund and the +3.60 adjustment |
 | 38072 | 6–7 | 103.00 | 3.00 | 100.00 | Check both order lines even though the totals agree |
 
+## How to add customer billing names to a Shopify payout PDF
+
+[Open the fictional two-file example](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github&example=names#billingPanel) · [Sample Orders CSV](sample/payout-orders.csv) · [Expected PDF with names](sample/payout-with-names-en.pdf)
+
+The transaction export tells you the order number. To show the billing name as well, load an [Orders export](https://help.shopify.com/en/manual/orders/export-orders) from the same store and include older orders associated with refunds. Match the transaction's `Order` to the order's `Name` exactly, including the # sign. The optional `Billing Name` goes under that transaction when you check the box.
+
+| Check in the example | What to expect |
+| --- | --- |
+| #1043 in payout 38072 | Transaction record 6 points to Robin Lane in Orders record 5. Record 1 contains the headers. |
+| #1044 in payout 38072 | The quoted comma in “West, Casey” stays inside one cell. |
+| #1042 in payout 38071 | The charge and the refund both use Alex Gray in Orders record 3. The extra line item has no second name. |
+| Adjustment without an order number | The line stays in the total with no name. |
+
+Try changing a copy of Orders record 4 to give #1042 a different name. The tool flags the conflict and omits both names for that order. A billing name alone cannot verify who paid. Uncheck the box for a fresh PDF without names. Keep previously saved copies private. The bulk CSV index never includes the matched names.
+
 ## Check the result independently in Excel
 
 These column letters apply only to the supplied example. Amount is in G, Fee in H and Net in I. With those columns imported as numbers, put this in K6 and copy it to K7.
@@ -73,6 +88,14 @@ The two example bank fields are manually entered. **Do not post real store data 
 2. 38071 中要保留退款 −20.00 和没有订单号的调整 +3.60。文件最后一行仍待结算，不计入这两笔。
 3. 38072 中第 6、7 条按表头为第 1 条计数。所列净额分别比金额减手续费多 0.03 和少 0.03。合计相等，仍需逐行核对。上方 Excel 公式只适用于本样例的列顺序。
 4. 选择编号后下载 PDF。实际使用请核实状态、币种、参考号和文件完整性。不要向公开仓库提交真实订单或流水。
+
+### 在 Shopify 结算单上加账单姓名
+
+[用虚构订单试算](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-jiesuan-pdf?via=github&example=names#billingPanel) · [配套订单 CSV](sample/payout-orders.csv) · [中文样单](sample/payout-with-names-zh.pdf)
+
+载入交易明细后，选同一家店的订单 CSV。交易的 `Order` 要与订单表的 `Name` 完全一致，保留 # 号。确认匹配行数，再勾选显示姓名。表头算第 1 条，交易记录 6 的 #1043 对应订单记录 5 的 Robin Lane。另一笔结算里，#1042 的扣款与退款共用订单记录 3 的姓名。调整项没有订单号，照常计入金额，姓名留空。
+
+试着在订单记录 4 的 `Billing Name` 填另一个虚构姓名。出现冲突时，#1042 的两笔交易均不会填姓名。账单姓名仅供核对订单，不能确认付款人身份。取消勾选后重新导出即可取得无姓名版本，已保存的文件仍需妥善保管。批量索引不会写入匹配姓名。
 
 ### 用批量输出复核
 
