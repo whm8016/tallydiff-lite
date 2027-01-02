@@ -151,6 +151,8 @@ flowchart TD
 
 If you need a statement per payout, use the [free PDF tool](https://tallydiff-lite.stirringquince16.chatgpt.site/shopify-payout-statement-pdf?via=github) with the separate **transactions** CSV. The [optional $9 bundle](https://howler16040.gumroad.com/l/kecfmm?utm_source=github&utm_medium=skillguide&utm_campaign=deposits) adds batch PDFs and Excel reporting. The Python check is free.
 
+**Skill directories.** [Awesome ChatGPT](https://github.com/ai919/Awesome-ChatGPT/blob/588eb76c0d1942dc7bced2683df9987aa8c4b00a/docs/agents-mcp.md?plain=1#L51) and [AI-Compass](https://github.com/tingaicompass/AI-Compass/blob/b8d5873c7d82d4dec6aa6ffbf236c427537874e7/11.Skills/11.skills.md?plain=1#L2754) list this skill. The author retains copyright. For other automation tools, see [ToolIndex](https://toolindex.org/). This link is part of its submission process.
+
 ## Use the browser
 
 Download this repository and open `TallyDiff-Lite.html` locally in current desktop Chrome or Edge. No additional software is required. Select two exports, confirm the suggested ID and amount columns and compare. Click any filter to narrow the view. CSV export always contains every group and the source record numbers.
